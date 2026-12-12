@@ -1,0 +1,3 @@
+flask>=3.0
+numpy>=1.24
+pillow>=10.0   # only used to decode non-PGM image files (prepare_data.py, imgio.load_image)
