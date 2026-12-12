@@ -10,7 +10,7 @@ The vector returned by `preprocess_face` is what PCA / eigenfaces should be trai
 """
 import numpy as np
 
-DEFAULT_SIZE = (112, 92)  # (height, width) - native ORL/AT&T size
+DEFAULT_SIZE = (80, 80)  # (height, width): detected faces are square crops
 
 
 # --------------------------------------------------------------------------- basics

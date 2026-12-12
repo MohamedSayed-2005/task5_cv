@@ -3,125 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eigenface lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('frontend.static', filename='style.css') }}">
+  <title>Face recognition</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <aside class="rail">
-    <div class="brand">
-      <h1>Eigenface lab</h1>
-      <p>Detect, recognize and evaluate faces with PCA. Every pixel operation is implemented from scratch.</p>
+<main>
+  <header>
+    <h1>Face recognition</h1>
+    <p>Upload a photo: SCRFD finds the faces, a square is drawn around each one, and PCA (eigenfaces) says who it is.</p>
+  </header>
+
+  <section id="setup" class="card" aria-live="polite">
+    <strong id="setup-msg">Starting...</strong>
+    <div class="bar"><div id="setup-bar"></div></div>
+    <p class="muted" id="setup-note">First run only: downloads the dataset and extracts the faces. Next runs start in seconds.</p>
+  </section>
+
+  <section id="work" hidden>
+    <div class="toolbar">
+      <label class="upload primary">Choose a photo <input type="file" id="file" accept="image/*" hidden></label>
+      <span id="summary" class="muted">Or drop an image anywhere on this page.</span>
     </div>
-    <nav class="tabs" role="tablist" aria-label="Workflow">
-      <button role="tab" data-tab="dataset" aria-selected="true">Dataset</button>
-      <button role="tab" data-tab="preprocess" aria-selected="false">Preprocessing</button>
-      <button role="tab" data-tab="detect" aria-selected="false">Detect faces</button>
-      <button role="tab" data-tab="recognize" aria-selected="false">Recognize</button>
-      <button role="tab" data-tab="evaluate" aria-selected="false">Performance</button>
-    </nav>
-    <p id="status" class="status" role="status" aria-live="polite">No dataset loaded.</p>
-  </aside>
+    <div class="grid">
+      <div class="stage" id="stage"><canvas id="canvas" hidden></canvas><p id="empty" class="muted">No photo yet.</p></div>
+      <div id="results"></div>
+    </div>
 
-  <main>
-    <!-- ───────── Dataset ───────── -->
-    <section class="pane" id="tab-dataset">
-      <header><h2>Dataset</h2>
-        <p>Point to a folder with one sub-folder per person (ORL from face-rec.org works as is). Images are preprocessed on load and split per person into training, validation (only used to choose the decision threshold) and test sets (only used for the final report).</p></header>
-
-      <form id="dataset-form" class="controls">
-        <label class="wide">Dataset folder
-          <input name="root" value="{{ default_root }}" spellcheck="false"></label>
-        <label>Image height <input name="height" type="number" min="16" max="256" value="{{ default_h }}"></label>
-        <label>Image width <input name="width" type="number" min="16" max="256" value="{{ default_w }}"></label>
-        <label>Training images per person <input name="n_train" type="number" min="1" max="20" value="5"></label>
-        <label>Validation images per person <input name="n_val" type="number" min="1" max="10" value="2"></label>
-        <label>Random seed <input name="seed" type="number" value="0"></label>
-        <label class="check"><input name="equalize" type="checkbox" checked> Equalize histogram</label>
-        <label class="check"><input name="demo" type="checkbox" checked> Generate demo faces if the folder is missing</label>
-        <button class="primary" type="submit">Load dataset</button>
-      </form>
-
-      <div id="dataset-facts" class="facts" hidden></div>
-      <div id="dataset-banner" class="note" hidden></div>
-      <div id="people" class="people"></div>
-    </section>
-
-    <!-- ───────── Preprocessing ───────── -->
-    <section class="pane" id="tab-preprocess" hidden>
-      <header><h2>Preprocessing</h2>
-        <p>See what each step does to one face. The sizes and equalization setting come from the Dataset tab, so what you see here is what the model is trained on.</p></header>
+    <details id="details">
+      <summary>Model details</summary>
       <div class="controls">
-        <label class="file">Choose an image <input type="file" id="pre-file" accept="image/*"></label>
-        <button type="button" id="pre-random">Use a dataset face</button>
+        <label>Unknown-person threshold <input type="range" id="thr" min="0" max="100" step="0.1"> <output id="thr-out"></output></label>
+        <span class="muted">Smaller = stricter. The starting value was chosen on validation images.</span>
       </div>
-      <div id="pre-out" class="film" hidden></div>
-      <div id="pre-hist" class="hists" hidden>
-        <figure><canvas id="hist-before" width="520" height="160" aria-label="Histogram before equalization"></canvas><figcaption>Gray levels before equalization</figcaption></figure>
-        <figure><canvas id="hist-after" width="520" height="160" aria-label="Histogram after equalization"></canvas><figcaption>Gray levels after equalization</figcaption></figure>
-      </div>
-      <p id="pre-vec" class="muted"></p>
-    </section>
-
-    <!-- ───────── Detect ───────── -->
-    <section class="pane" id="tab-detect" hidden>
-      <header><h2>Detect faces</h2><p>Upload a photo. Detected faces are outlined.</p></header>
-      <div class="controls"><label class="file">Choose a photo <input type="file" id="det-file" accept="image/*"></label>
-        <span class="badge" id="det-badge" hidden>Demo data</span></div>
-      <div class="stage"><canvas id="det-canvas" hidden></canvas></div>
-      <p id="det-msg" class="muted"></p>
-    </section>
-
-    <!-- ───────── Recognize ───────── -->
-    <section class="pane" id="tab-recognize" hidden>
-      <header><h2>Recognize</h2><p>Upload a photo, or switch the image type to "Already a cropped face" for a picture that is just one face (detection is then skipped). Each face is projected into eigenface space and matched against the training faces. Matches farther than the threshold are reported as unknown. Train the eigenfaces first; the slider then starts at the threshold chosen on the validation set.</p></header>
-      <div class="controls">
-        <label class="file">Choose a photo <input type="file" id="rec-file" accept="image/*"></label>
-        <label>Image type
-          <select id="rec-mode"><option value="full">Photo (find faces first)</option><option value="cropped">Already a cropped face</option></select></label>
-        <label>Distance threshold <input type="range" id="rec-thr" min="0" max="100" step="0.1" value="50"> <output id="rec-thr-out">50.0</output></label>
-        <span class="badge" id="rec-badge" hidden>Demo data</span>
-      </div>
-      <div class="stage"><canvas id="rec-canvas" hidden></canvas></div>
-      <div id="rec-out" class="matches"></div>
-    </section>
-
-    <!-- ───────── Performance ───────── -->
-    <section class="pane" id="tab-evaluate" hidden>
-      <header><h2>Performance</h2><p>Train the eigenfaces on the training split; the threshold is chosen on the validation split; the numbers below come from the untouched test split.</p></header>
-      <div class="controls">
-        <label>Variance to keep <input type="range" id="ev-var" min="80" max="99" value="95"> <output id="ev-var-out">95%</output></label>
-        <button class="primary" id="ev-train" type="button">Train eigenfaces</button>
-        <button id="ev-run" type="button">Run evaluation</button>
-        <button id="ev-sys" type="button">Test whole system on scenes</button>
-        <span class="badge" id="ev-badge" hidden>Demo data</span>
-      </div>
-      <div id="ev-train-out" hidden>
-        <div class="facts" id="ev-train-facts"></div>
-        <div class="eigen-row">
-          <figure><img id="ev-mean" alt="Mean face" class="px"><figcaption>Mean face</figcaption></figure>
-          <div id="ev-eigen" class="eigen"></div>
-        </div>
-        <figure class="chart"><canvas id="ev-var-chart" width="640" height="260" aria-label="Cumulative explained variance"></canvas><figcaption>Cumulative variance explained by the first k eigenfaces</figcaption></figure>
-      </div>
-      <div id="ev-run-out" hidden>
-        <div class="facts" id="ev-run-facts"></div>
-        <figure class="chart"><canvas id="ev-roc" width="420" height="420" aria-label="ROC curve"></canvas><figcaption>ROC curve: true positive rate against false positive rate</figcaption></figure>
-        <figure class="chart"><canvas id="ev-conf" width="420" height="420" aria-label="Confusion matrix"></canvas><figcaption>Confusion matrix on the test set: rows are the true person, columns the predicted person (teal = correct, red = confused)</figcaption></figure>
-      </div>
-      <div id="ev-sys-out" hidden>
-        <h3>Whole system on held-out scenes</h3>
-        <p class="muted">Test faces are pasted on random backgrounds, then found, cropped and identified. Missed faces count as wrong.</p>
-        <div class="facts" id="ev-sys-facts"></div>
-      </div>
-    </section>
-  </main>
-
-  <dialog id="person-dialog"><form method="dialog"><header><h3 id="person-title"></h3><button aria-label="Close">Close</button></header></form>
-    <div id="person-images" class="person-images"></div></dialog>
-
-  <script src="{{ url_for('frontend.static', filename='app.js') }}"></script>
+      <div id="facts" class="facts"></div>
+      <h3>Performance on the test images</h3>
+      <p class="muted">Test images were never used to train the eigenfaces or to choose the threshold.</p>
+      <table id="report" class="report"></table>
+      <figure class="chart"><canvas id="roc" width="420" height="420" aria-label="ROC curve"></canvas>
+        <figcaption>ROC curve: share of correct comparisons accepted (true positive rate) against share of wrong ones accepted (false positive rate), over every possible threshold. The closer to the top-left corner, the better; the diagonal is guessing.</figcaption></figure>
+      <figure class="chart"><canvas id="cum" width="720" height="300" aria-label="Cumulative variance kept by the first k eigenfaces"></canvas>
+        <figcaption id="cum-cap"></figcaption></figure>
+      <div class="eigen"><figure><img id="mean" alt="Mean face"><figcaption>Mean face</figcaption></figure><div id="eigen"></div></div>
+    </details>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
