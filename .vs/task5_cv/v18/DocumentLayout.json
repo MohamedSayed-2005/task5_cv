@@ -1,0 +1,200 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\imgio.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:imgio.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\evaluation.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:evaluation.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\eigenfaces.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:eigenfaces.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\detector.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:detector.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\dataset.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:dataset.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\static\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:static\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\static\\app.js||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:static\\app.js||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\templates\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:templates\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\app.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:app.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "imgio.py",
+              "DocumentMoniker": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\imgio.py",
+              "RelativeDocumentMoniker": "imgio.py",
+              "ToolTip": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\imgio.py",
+              "RelativeToolTip": "imgio.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-12T21:57:53.653Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "style.css",
+              "DocumentMoniker": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\static\\style.css",
+              "RelativeDocumentMoniker": "static\\style.css",
+              "ToolTip": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\static\\style.css",
+              "RelativeToolTip": "static\\style.css",
+              "ViewState": "AgIAADoBAAAAAAAAAAAAAEwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-12T21:52:23.052Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "app.js",
+              "DocumentMoniker": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\static\\app.js",
+              "RelativeDocumentMoniker": "static\\app.js",
+              "ToolTip": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\static\\app.js",
+              "RelativeToolTip": "static\\app.js",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAUwK4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-12T21:51:53.563Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "detector.py",
+              "DocumentMoniker": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\detector.py",
+              "RelativeDocumentMoniker": "detector.py",
+              "ToolTip": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\detector.py",
+              "RelativeToolTip": "detector.py",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAswD8AAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-12T21:47:08.539Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "README.md",
+              "DocumentMoniker": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-12T21:36:19.027Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "index.html",
+              "DocumentMoniker": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\templates\\index.html",
+              "RelativeDocumentMoniker": "templates\\index.html",
+              "ToolTip": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\templates\\index.html",
+              "RelativeToolTip": "templates\\index.html",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAAAwAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-12-12T21:36:12.952Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "evaluation.py",
+              "DocumentMoniker": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\evaluation.py",
+              "RelativeDocumentMoniker": "evaluation.py",
+              "ToolTip": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\evaluation.py",
+              "RelativeToolTip": "evaluation.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-12T21:36:12.227Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "eigenfaces.py",
+              "DocumentMoniker": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\eigenfaces.py",
+              "RelativeDocumentMoniker": "eigenfaces.py",
+              "ToolTip": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\eigenfaces.py",
+              "RelativeToolTip": "eigenfaces.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-12T21:34:58.11Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "dataset.py",
+              "DocumentMoniker": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\dataset.py",
+              "RelativeDocumentMoniker": "dataset.py",
+              "ToolTip": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\dataset.py",
+              "RelativeToolTip": "dataset.py",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-12T21:11:53.958Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "app.py",
+              "DocumentMoniker": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\app.py",
+              "RelativeDocumentMoniker": "app.py",
+              "ToolTip": "E:\\abdoo\\3rd year - 1st term\\CV\\Tasks\\task5_cv\\app.py",
+              "RelativeToolTip": "app.py",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-12T21:11:31.456Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

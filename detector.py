@@ -23,16 +23,25 @@ class FaceDetector:
     def detect(self, rgb, min_score=0.5):
         """rgb: (H, W, 3) uint8. Returns square boxes sorted by size (largest first)."""
         bgr = cv2.cvtColor(np.ascontiguousarray(rgb[..., :3]), cv2.COLOR_RGB2BGR)
+        out = self._detect(bgr, min_score, 0, 0)
+        if not out:                      # tight face crops (e.g. ORL): SCRFD needs some border, so pad and retry
+            py, px = bgr.shape[0] // 2, bgr.shape[1] // 2
+            padded = cv2.copyMakeBorder(bgr, py, py, px, px, cv2.BORDER_CONSTANT)
+            out = self._detect(padded, min_score, px, py)
+        return sorted(out, key=lambda d: -d["size"])
+
+    def _detect(self, bgr, min_score, dx, dy):
+        """Run SCRFD; (dx, dy) is the added border, removed from the returned coordinates."""
         out = []
         for f in self.app.get(bgr):
             if float(f.det_score) < min_score:
                 continue
             x0, y0, x1, y1 = [float(v) for v in f.bbox]
             side = max(x1 - x0, y1 - y0) * MARGIN
-            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            cx, cy = (x0 + x1) / 2 - dx, (y0 + y1) / 2 - dy
             out.append({"x": cx - side / 2, "y": cy - side / 2, "size": side, "score": float(f.det_score),
-                        "kps": np.asarray(f.kps, dtype=np.float64)})
-        return sorted(out, key=lambda d: -d["size"])
+                        "kps": np.asarray(f.kps, dtype=np.float64) - (dx, dy)})
+        return out
 
 
 def align_crop(rgb, face, out=160):

@@ -73,9 +73,10 @@ function draw() {
     const col = f.known ? "#0fb5b0" : "#e8a317";
     ctx.strokeStyle = col; ctx.strokeRect(f.x, f.y, f.size, f.size);               // the square around the face
     const text = `${i + 1}. ${f.known ? f.label : "Unknown"}`, tw = ctx.measureText(text).width + 12;
-    const ty = f.y - lw < fs + 6 ? f.y + f.size + fs + 8 : f.y - lw;                // label below the box if no room above
-    ctx.fillStyle = col; ctx.fillRect(f.x - lw / 2, ty - fs - 6, tw, fs + 8);
-    ctx.fillStyle = "#06222a"; ctx.fillText(text, f.x + 5, ty - 2);
+    const ty = f.y - lw < fs + 6 ? Math.max(0, f.y) + fs + 8 : f.y - lw;          // label inside the box if no room above
+    ctx.fillStyle = col; const tx = Math.max(0, f.x);                                                    // keep it inside the photo
+    ctx.fillRect(tx, ty - fs - 6, tw, fs + 8);
+    ctx.fillStyle = "#06222a"; ctx.fillText(text, tx + 5, ty - 2);
   });
 }
 

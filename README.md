@@ -1,4 +1,5 @@
-# Face recognition: SCRFD detection + PCA (eigenfaces), one page
+# Face 
+: SCRFD detection + PCA (eigenfaces), one page
 
     pip install -r requirements.txt
     python app.py            # then open http://127.0.0.1:5000
